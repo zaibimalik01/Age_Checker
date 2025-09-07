@@ -1,0 +1,132 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #7B1FA2, #512DA8);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.app {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #4A148C;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  background: #E1BEE7;
+  border-radius: 8px;
+  transition: 0.3s;
+  margin: 3px;
+}
+
+.tab.active {
+  background: #7B1FA2;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  margin-bottom: 10px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+input {
+  margin: 5px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 80%;
+}
+
+button {
+  margin: 8px;
+  padding: 10px 14px;
+  background: #7B1FA2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4A148C;
+}
+
+.result {
+  display: none;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.result.success { background: #C8E6C9; }
+.result.warning { background: #FFCDD2; }
+.result.info { background: #BBDEFB; }
+
+.age-details {
+  margin-top: 10px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.age-detail-item {
+  margin: 4px 0;
+}
+
+.zodiac-info, .generation-info {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #4A148C;
+}
+
+/* Main Footer */
+.main-footer {
+  position: fixed;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #00e5ff;  /* Neon Cyan */
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Credit Footer */
+.credit-footer {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #39ff14;  /* Neon Green */
+  font-size: 13px;
+  font-style: italic;
+}
