@@ -20,3 +20,8 @@ footer{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;margin-top:28
 .foot-links a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-size:14px}
 .foot-links a:hover{background:rgba(255,255,255,.25)}
 .copy{font-size:13px;line-height:1.7}
+
+.socials{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.soc{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.soc:hover{transform:translateY(-3px) scale(1.06)}
+.soc svg{width:26px;height:26px}
