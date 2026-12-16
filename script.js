@@ -43,3 +43,5 @@ function showHijri(){
   $('hijri').innerHTML=html;
 }
 showHijri();setInterval(showHijri,60000);
+
+const q=new URLSearchParams(location.search);if(q.get('dob')){$('dob').value=q.get('dob');calc()}
