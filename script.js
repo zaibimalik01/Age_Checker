@@ -39,7 +39,7 @@ function showHijri(){
   const now=new Date();let html='🌙 <b>Islamic (Hijri) Date</b><br>Today: <b>'+hijriStr(now)+'</b>';
   if(birth){const b=toHijri(birth),n=toHijri(now);let hy=n.y-b.y,hm=n.m-b.m,hd=n.d-b.d;
     if(hd<0){hm--;hd+=30} if(hm<0){hy--;hm+=12}
-    html+='<br>Born: <b>'+hijriStr(birth)+'</b><br>Hijri age: <b>'+hy+' years, '+hm+' months, '+hd+' days</b>';}
+    html+='<br>Born: <b>'+hijriStr(birth)+'</b> ('+birth.toLocaleDateString('en-GB',{weekday:'long'})+')'<br>Hijri age: <b>'+hy+' years, '+hm+' months, '+hd+' days</b>';}
   $('hijri').innerHTML=html;
 }
 showHijri();setInterval(showHijri,60000);
