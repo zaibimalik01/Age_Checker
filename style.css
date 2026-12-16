@@ -1,132 +1,15 @@
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #7B1FA2, #512DA8);
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
-
-.app {
-  background: #fff;
-  padding: 20px;
-  border-radius: 12px;
-  max-width: 400px;
-  width: 90%;
-  text-align: center;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-}
-
-h1 {
-  margin-bottom: 20px;
-  color: #4A148C;
-}
-
-.tabs {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 15px;
-  flex-wrap: wrap;
-}
-
-.tab {
-  padding: 8px 14px;
-  border: none;
-  cursor: pointer;
-  background: #E1BEE7;
-  border-radius: 8px;
-  transition: 0.3s;
-  margin: 3px;
-}
-
-.tab.active {
-  background: #7B1FA2;
-  color: white;
-}
-
-.tab-content {
-  display: none;
-  margin-bottom: 10px;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-input {
-  margin: 5px;
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  width: 80%;
-}
-
-button {
-  margin: 8px;
-  padding: 10px 14px;
-  background: #7B1FA2;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #4A148C;
-}
-
-.result {
-  display: none;
-  padding: 10px;
-  border-radius: 8px;
-  margin-top: 12px;
-  font-size: 14px;
-  text-align: left;
-}
-
-.result.success { background: #C8E6C9; }
-.result.warning { background: #FFCDD2; }
-.result.info { background: #BBDEFB; }
-
-.age-details {
-  margin-top: 10px;
-  padding: 10px;
-  background: #f9f9f9;
-  border-radius: 8px;
-}
-
-.age-detail-item {
-  margin: 4px 0;
-}
-
-.zodiac-info, .generation-info {
-  margin-top: 8px;
-  font-weight: bold;
-  color: #4A148C;
-}
-
-/* Main Footer */
-.main-footer {
-  position: fixed;
-  bottom: 40px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  color: #00e5ff;  /* Neon Cyan */
-  font-size: 14px;
-  font-weight: bold;
-}
-
-/* Credit Footer */
-.credit-footer {
-  position: fixed;
-  bottom: 10px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  color: #39ff14;  /* Neon Green */
-  font-size: 13px;
-  font-style: italic;
-}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff;background:#0f0c29}
+.bg{position:fixed;inset:0;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);z-index:-1}
+.bg:after{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 20% 10%,rgba(255,105,180,.35),transparent),radial-gradient(600px 300px at 85% 90%,rgba(0,212,255,.3),transparent)}
+.card{width:100%;max-width:480px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:34px 28px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center}
+.logo{font-size:54px}h1{font-size:36px;letter-spacing:.5px;background:linear-gradient(90deg,#ff9a9e,#fecfef,#a18cd1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.85;margin:6px 0 24px}label{display:block;text-align:left;font-weight:600;margin:14px 0 6px}label span{opacity:.6;font-weight:400}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:16px;color-scheme:dark}
+button{width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(90deg,#ff416c,#ff4b2b);box-shadow:0 10px 24px rgba(255,65,108,.4);transition:.2s}
+button:hover{transform:translateY(-2px)}button.ghost{background:rgba(255,255,255,.12);box-shadow:none}
+.big{margin:26px 0 6px}.big span{font-size:72px;font-weight:800;line-height:1}.big small{display:block;opacity:.8;letter-spacing:2px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.cell{background:rgba(255,255,255,.09);border-radius:16px;padding:14px 6px}.cell b{display:block;font-size:20px}.cell small{opacity:.7;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.next,.facts{background:rgba(255,255,255,.09);border-radius:16px;padding:14px;margin:10px 0;line-height:1.6}
+footer{margin-top:24px;opacity:.75;font-size:14px}

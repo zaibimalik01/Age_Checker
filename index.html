@@ -1,74 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Age Checker By Zaibi</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-</head>
-<body>
-  <div class="app">
-    <h1>Age Checker By Zaibi</h1>
-
-    <!-- Tabs -->
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('date')">By Date Picker</button>
-      <button class="tab" onclick="switchTab('manual')">By Manual Input</button>
-      <button class="tab" onclick="switchTab('year')">By Year Only</button>
-    </div>
-
-    <!-- Tab 1: Date Picker -->
-    <div id="dateTab" class="tab-content active">
-      <p>Select your birth date:</p>
-      <input type="date" id="birthDate" />
-      <button onclick="calculateAge()">Check Age</button>
-    </div>
-
-    <!-- Tab 2: Manual Input -->
-    <div id="manualTab" class="tab-content">
-      <p>Enter your birth date:</p>
-      <input type="number" id="birthDay" placeholder="Day" />
-      <input type="number" id="birthMonth" placeholder="Month" />
-      <input type="number" id="birthYear" placeholder="Year" />
-      <button onclick="calculateAgeManual()">Check Age</button>
-    </div>
-
-    <!-- Tab 3: Year Only -->
-    <div id="yearTab" class="tab-content">
-      <p>Enter your birth year:</p>
-      <input type="number" id="yearOnly" placeholder="e.g. 2000" />
-      <button onclick="calculateAgeYear()">Check Age</button>
-    </div>
-
-    <!-- Result -->
-    <div id="result" class="result"></div>
-
-    <!-- Clear Button -->
-    <div class="actions">
-      <button onclick="clearAll()">Clear All</button>
-    </div>
-  </div>
-
-  <!-- Main Footer -->
-  <footer class="main-footer">
-    <p>© 2025 Age Checker By Zaibi | All Rights Reserved</p>
-  </footer>
-
-  <!-- Credit Footer -->
-  <footer class="credit-footer">
-    <p>CREATED BY MALIK ZADA</p>
-  </footer>
-
-  <script src="script.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("service-worker.js")
-          .then(() => console.log("Service Worker Registered"))
-          .catch((err) => console.log("Service Worker Failed:", err));
-      });
-    }
-  </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age Checker — by Zaibi Malik</title><meta name="description" content="Calculate your exact age in years, months, days, hours, minutes and seconds.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body><div class="bg"></div><main class="card">
+<div class="logo">🎂</div><h1>Age Checker</h1><p class="sub">Your exact age, down to the second — live.</p>
+<label>Date of Birth<input type="date" id="dob"></label>
+<label>Time of Birth <span>(optional)</span><input type="time" id="tob"></label>
+<button id="calc">Calculate My Age</button>
+<section id="result" hidden>
+<div class="big"><span id="years">0</span><small>years old</small></div>
+<div class="grid" id="grid"></div>
+<div class="next" id="next"></div>
+<div class="facts" id="facts"></div>
+<button id="share" class="ghost">Share Result</button>
+</section>
+<footer>Made with ❤️ by <b>Zaibi Malik</b></footer></main>
+<script src="script.js"></script></body></html>
