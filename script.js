@@ -11,7 +11,7 @@ function tick(){
   if(dd<0){m--;dd+=new Date(now.getFullYear(),now.getMonth(),0).getDate()} if(m<0){y--;m+=12}
   const ms=now-birth,sec=Math.floor(ms/1000),min=Math.floor(sec/60),hr=Math.floor(min/60),days=Math.floor(hr/24);
   $('years').textContent=y;
-  $('grid').innerHTML=[['Months',y*12+m],['Days',days],['Hours',hr],['Minutes',min],['Seconds',sec],['Heartbeats','≈ '+fmt(Math.round(min*72))]]
+  $('grid').innerHTML=[['Months',y*12+m],['Days',days],['Hours',hr],['Minutes',min],['Seconds',sec],['Heartbeats','≈ '+fmt(Math.round(sec*1.2))]]
     .map(([k,v])=>`<div class="cell"><b>${typeof v==='number'?fmt(v):v}</b><small>${k}</small></div>`).join('');
   let nb=new Date(now.getFullYear(),birth.getMonth(),birth.getDate());
   if(nb<=now)nb.setFullYear(now.getFullYear()+1);
