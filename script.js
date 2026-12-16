@@ -4,7 +4,7 @@ function calc(){
   const d=$('dob').value;if(!d){alert('Please select your date of birth');return}
   birth=new Date(d+'T'+($('tob').value||'00:00')+':00');
   if(birth>new Date()){alert('Date of birth cannot be in the future');return}
-  $('result').hidden=false;clearInterval(timer);tick();timer=setInterval(tick,1000);
+  $('result').hidden=false;clearInterval(timer);tick();timer=setInterval(tick,1000);showHijri();
 }
 function tick(){
   const now=new Date();let y=now.getFullYear()-birth.getFullYear(),m=now.getMonth()-birth.getMonth(),dd=now.getDate()-birth.getDate();
@@ -19,13 +19,27 @@ function tick(){
   $('next').innerHTML=`🎉 Next birthday in <b>${left}</b> day${left>1?'s':''} — you will turn <b>${nb.getFullYear()-birth.getFullYear()}</b>`;
   const day=birth.toLocaleDateString('en-GB',{weekday:'long'});
   $('facts').innerHTML=`You were born on a <b>${day}</b>.<br>You have lived <b>${fmt(days)}</b> days and slept about <b>${fmt(Math.round(days/3))}</b> of them. 😴`;
-  const hf=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});
-  const hp=d=>Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d).map(x=>[x.type,x.value]));
-  const b=hp(birth),n=hp(now);let hy=n.year-b.year,hm=n.month-b.month,hd=n.day-b.day;
-  if(hd<0){hm--;hd+=30} if(hm<0){hy--;hm+=12}
-  $('hijri').innerHTML=`🌙 <b>Islamic (Hijri) Date</b><br>Born: <b>${hf.format(birth)}</b><br>Today: <b>${hf.format(now)}</b><br>Hijri age: <b>${hy} years, ${hm} months, ${hd} days</b>`;
 }
 $('calc').onclick=calc;
 $('share').onclick=async()=>{const t=`I am ${$('years').textContent} years old! Check your exact age: https://zaibimalik01.github.io/Age_Checker/`;
   if(navigator.share)navigator.share({title:'Age Checker',text:t});else{navigator.clipboard.writeText(t);alert('Copied!')}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js');
+
+const HMONTHS=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
+function toHijri(date){
+  let jd=Math.floor((date/86400000)+2440587.5);
+  let l=jd-1948440+10632, n=Math.floor((l-1)/10631); l=l-10631*n+354;
+  let j=(Math.floor((10985-l)/5316))*(Math.floor((50*l)/17719))+(Math.floor(l/5670))*(Math.floor((43*l)/15238));
+  l=l-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
+  let m=Math.floor((24*l)/709), d=l-Math.floor((709*m)/24), y=30*n+j-30;
+  return {d,m,y};
+}
+function hijriStr(date){const h=toHijri(date);return h.d+' '+HMONTHS[h.m-1]+' '+h.y+' AH'}
+function showHijri(){
+  const now=new Date();let html='🌙 <b>Islamic (Hijri) Date</b><br>Today: <b>'+hijriStr(now)+'</b>';
+  if(birth){const b=toHijri(birth),n=toHijri(now);let hy=n.y-b.y,hm=n.m-b.m,hd=n.d-b.d;
+    if(hd<0){hm--;hd+=30} if(hm<0){hy--;hm+=12}
+    html+='<br>Born: <b>'+hijriStr(birth)+'</b><br>Hijri age: <b>'+hy+' years, '+hm+' months, '+hd+' days</b>';}
+  $('hijri').innerHTML=html;
+}
+showHijri();setInterval(showHijri,60000);
