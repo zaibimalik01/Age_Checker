@@ -27,7 +27,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker
 
 const HMONTHS=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
 function toHijri(date){
-  let jd=Math.floor((date/86400000)+2440587.5);
+  let jd=Math.floor((date/86400000)+2440587.5)+1;
   let l=jd-1948440+10632, n=Math.floor((l-1)/10631); l=l-10631*n+354;
   let j=(Math.floor((10985-l)/5316))*(Math.floor((50*l)/17719))+(Math.floor(l/5670))*(Math.floor((43*l)/15238));
   l=l-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
