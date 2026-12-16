@@ -49,3 +49,5 @@ const q=new URLSearchParams(location.search);if(q.get('dob')){$('dob').value=q.g
 $('copy').onclick=async()=>{const link='https://zaibimalik01.github.io/Age_Checker/'+(birth?'?dob='+birth.toISOString().slice(0,10):'');try{await navigator.clipboard.writeText(link);$('copy').textContent='✅ Link Copied!'}catch(e){prompt('Copy this link:',link)}setTimeout(()=>$('copy').textContent='🔗 Copy Link',2000)};
 
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+$('dob').addEventListener('change',calc);$('tob').addEventListener('change',()=>{if($('dob').value)calc()});
