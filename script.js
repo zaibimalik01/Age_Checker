@@ -4,14 +4,14 @@ function calc(){
   const d=$('dob').value;if(!d){alert('Please select your date of birth');return}
   birth=new Date(d+'T'+($('tob').value||'00:00')+':00');
   if(birth>new Date()){alert('Date of birth cannot be in the future');return}
-  $('result').hidden=false;clearInterval(timer);tick();timer=setInterval(tick,1000);showHijri();
+  $('result').hidden=false;clearInterval(timer);tick();timer=setInterval(tick,100);showHijri();
 }
 function tick(){
   const now=new Date();let y=now.getFullYear()-birth.getFullYear(),m=now.getMonth()-birth.getMonth(),dd=now.getDate()-birth.getDate();
   if(dd<0){m--;dd+=new Date(now.getFullYear(),now.getMonth(),0).getDate()} if(m<0){y--;m+=12}
   const ms=now-birth,sec=Math.floor(ms/1000),min=Math.floor(sec/60),hr=Math.floor(min/60),days=Math.floor(hr/24);
   $('years').textContent=y;
-  $('grid').innerHTML=[['Months',y*12+m],['Days',days],['Hours',hr],['Minutes',min],['Seconds',sec],['Heartbeats','≈ '+fmt(Math.round(sec*1.2))]]
+  $('grid').innerHTML=[['Months',y*12+m],['Days',days],['Hours',hr],['Minutes',min],['Seconds',sec],['Heartbeats','≈ '+fmt(Math.floor(ms/1000*1.2))]]
     .map(([k,v])=>`<div class="cell"><b>${typeof v==='number'?fmt(v):v}</b><small>${k}</small></div>`).join('');
   let nb=new Date(now.getFullYear(),birth.getMonth(),birth.getDate());
   if(nb<=now)nb.setFullYear(now.getFullYear()+1);
