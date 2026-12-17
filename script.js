@@ -18,7 +18,11 @@ function tick(){
   const left=Math.ceil((nb-now)/864e5);
   $('next').innerHTML=`🎉 Next birthday in <b>${left}</b> day${left>1?'s':''} — you will turn <b>${nb.getFullYear()-birth.getFullYear()}</b>`;
   const day=birth.toLocaleDateString('en-GB',{weekday:'long'});
-  $('facts').innerHTML=`You were born on a <b>${day}</b>.<br>You have lived <b>${fmt(days)}</b> days and slept about <b>${fmt(Math.round(days/3))}</b> of them. 😴`;
+  const Z=[['Capricorn ♑',19],['Aquarius ♒',18],['Pisces ♓',20],['Aries ♈',19],['Taurus ♉',20],['Gemini ♊',20],['Cancer ♋',22],['Leo ♌',22],['Virgo ♍',22],['Libra ♎',22],['Scorpio ♏',21],['Sagittarius ♐',21],['Capricorn ♑',31]];
+  const zodiac=birth.getDate()<=Z[birth.getMonth()][1]?Z[birth.getMonth()][0]:Z[birth.getMonth()+1][0];
+  const by=birth.getFullYear();
+  const gen=by>=2013?'Generation Alpha':by>=1997?'Generation Z (Gen Z)':by>=1981?'Millennial (Gen Y)':by>=1965?'Generation X':by>=1946?'Baby Boomer':'Silent Generation';
+  $('facts').innerHTML=`You were born on a <b>${day}</b>.<br>Zodiac Sign: <b>${zodiac}</b> &nbsp;•&nbsp; Generation: <b>${gen}</b><br>You have lived <b>${fmt(days)}</b> days and slept about <b>${fmt(Math.round(days/3))}</b> of them. 😴`;
 }
 $('calc').onclick=calc;
 $('share').onclick=async()=>{const t=`I am ${$('years').textContent} years old! Check your exact age: https://zaibimalik01.github.io/Age_Checker/`;
