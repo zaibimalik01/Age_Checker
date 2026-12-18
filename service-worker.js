@@ -1,6 +1,6 @@
-const CACHE='age-checker-v22';
+const CACHE='age-checker-v23';
 const CORE=['./','./index.html','./style.css','./script.js','./manifest.json'];
-const ICONS=['./icon-192.png','./icon-512.png'];
+const ICONS=['./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 // Core files are cached one by one: cache.addAll() is atomic, so one slow or
 // failed file (the old code included 1MB+ icons) rejected the whole install
 // and left the installed app with no offline cache at all.
