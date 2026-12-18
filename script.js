@@ -27,7 +27,7 @@ function tick(){
 $('calc').onclick=calc;
 $('share').onclick=async()=>{const t=`I am ${$('years').textContent} years old! Check your exact age: https://zaibimalik01.github.io/Age_Checker/`;
   if(navigator.share)navigator.share({title:'Age Checker',text:t});else{navigator.clipboard.writeText(t);alert('Copied!')}};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js');
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 
 const HMONTHS=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
 function toHijri(date){
