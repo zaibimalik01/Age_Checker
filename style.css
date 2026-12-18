@@ -26,3 +26,6 @@ footer{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;margin-top:28
 .soc:hover{transform:translateY(-3px) scale(1.06)}
 .soc svg{width:32px;height:32px;position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .soc:after{content:'';position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0));border-radius:18px 18px 50% 50%}
+
+.install{background:linear-gradient(90deg,#00c853,#00bfa5);box-shadow:0 10px 24px rgba(0,200,83,.35);margin:0 0 8px}
+.install-hint{font-size:14px;line-height:1.6;background:rgba(255,255,255,.1);border-radius:14px;padding:12px;margin:8px 0}

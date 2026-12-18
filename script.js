@@ -53,3 +53,22 @@ const q=new URLSearchParams(location.search);if(q.get('dob')){$('dob').value=q.g
 $('copy').onclick=async()=>{const link='https://zaibimalik01.github.io/Age_Checker/'+(birth?'?dob='+$('dob').value:'');try{await navigator.clipboard.writeText(link);$('copy').textContent='✅ Link Copied!'}catch(e){prompt('Copy this link:',link)}setTimeout(()=>$('copy').textContent='🔗 Copy Link',2000)};
 
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Install App button: Chrome menu par depend na kare, site ke andar hi option mile.
+(function(){
+  var btn=$('install'),hint=$('install-hint');
+  if(!btn)return;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone){btn.hidden=true;return}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installPrompt=e;btn.hidden=false});
+  window.addEventListener('appinstalled',function(){btn.hidden=true;if(hint){hint.hidden=false;hint.textContent='✅ Age Checker install ho gaya hai. Ab app home screen se khulegi aur without internet bhi chalegi.'}});
+  btn.onclick=async function(){
+    var p=window.__installPrompt;
+    if(p){p.prompt();var choice=await p.userChoice;window.__installPrompt=null;
+      if(choice&&choice.outcome==='accepted'){btn.hidden=true}
+      else if(hint){hint.hidden=false;hint.textContent='Install cancel ho gaya. Dobara install karne ke liye Chrome menu (⋮) mein "Install app" dabayein.'}
+      return}
+    if(hint){hint.hidden=false;
+      hint.innerHTML='Chrome mein ye link kholein, phir menu (⋮) &gt; <b>Install app</b> dabayein.<br>Agar "Install app" na aaye to page refresh karke kuch seconds ruk kar dobara menu kholein. WhatsApp ke andar khula ho to pehle Chrome mein kholein.'}
+  };
+})();
