@@ -1,4 +1,4 @@
-const CACHE='age-checker-v24';
+const CACHE='age-checker-v25';
 const CORE=['./','./index.html','./style.css','./script.js','./manifest.json'];
 const ICONS=['./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 // Core files are cached one by one: cache.addAll() is atomic, so one slow or
