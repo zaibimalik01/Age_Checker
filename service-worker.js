@@ -1,4 +1,4 @@
-const CACHE='age-checker-v25';
+const CACHE='age-checker-v26';
 const CORE=['./','./index.html','./style.css','./script.js','./manifest.json'];
 const ICONS=['./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 // Core files are cached one by one: cache.addAll() is atomic, so one slow or
@@ -20,7 +20,7 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));
+    await Promise.all(keys.filter(k=>k.startsWith('age-checker-')&&k!==CACHE).map(k=>caches.delete(k)));
     await self.clients.claim();
   })());
 });
